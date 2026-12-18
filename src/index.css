@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #06070A;
+  --color-surface: #0B0D13;
+  --color-elevated: #11141D;
+  --color-mint: #10F4A0;
+  --color-crimson: #FF4D6D;
+  --color-amber-sig: #FBBF24;
+  --color-ice: #38BDF8;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: #06070A;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Subtle architectural grid background */
+.bg-grid-observatory {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Ambient top horizon glow */
+.ambient-glow {
+  background:
+    radial-gradient(ellipse 65% 42% at 50% -12%, rgba(16, 244, 160, 0.11), transparent 65%),
+    radial-gradient(ellipse 40% 30% at 88% 8%, rgba(56, 189, 248, 0.09), transparent 70%),
+    radial-gradient(ellipse 35% 28% at 10% 15%, rgba(255, 77, 109, 0.06), transparent 70%);
+}
+
+/* Glass panel with crisp specular top border */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(16, 19, 28, 0.88) 0%, rgba(10, 12, 18, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 50px -25px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(18px);
+}
+
+/* Shimmer sweep on primary CTA */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: shimmerSweep 3.4s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* Healing laser scan across code diff */
+@keyframes healScan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1000%);
+    opacity: 0;
+  }
+}
+
+.animate-heal-scan {
+  animation: healScan 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.11);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 244, 160, 0.35);
+}
+
+/* Typing caret */
+@keyframes blinkCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.caret-blink {
+  animation: blinkCaret 1s steps(1) infinite;
+}
+
+/* Graph dashed edge flow */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.edge-flow {
+  stroke-dasharray: 6 8;
+  animation: dashFlow 1.2s linear infinite;
+}
+
+.edge-flow-slow {
+  stroke-dasharray: 5 7;
+  animation: dashFlow 2.2s linear infinite;
+}
