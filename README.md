@@ -8,6 +8,7 @@
 
 *Detect crashes • Map blast radius • Reason over root causes • Patch minimally • Prove fixes in a live sandbox • Open a merge-ready PR*
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-astraheal.vercel.app-10F4A0?style=for-the-badge&logo=vercel&logoColor=06070A)](https://astraheal.vercel.app/)
 [![React 19](https://img.shields.io/badge/React-19-38BDF8?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind v4](https://img.shields.io/badge/Tailwind_CSS-v4-10F4A0?style=for-the-badge&logo=tailwindcss&logoColor=06070A)](https://tailwindcss.com)
