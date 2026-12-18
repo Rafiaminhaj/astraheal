@@ -349,6 +349,68 @@ export function ArchitectureModal({
       subtitle="Closed-loop autonomous debugging pipeline built for GPT-6.3 Astra"
       icon={<Network className="h-4 w-4 text-[#38BDF8]" />}
     >
+      {/* Visual Closed-Loop Flow Diagram */}
+      <div className="mb-4 overflow-hidden rounded-xl border border-white/[0.08] bg-[#05070C] p-3">
+        <div className="mb-1.5 flex items-center justify-between px-1 font-mono text-[9.5px] uppercase tracking-wider text-slate-500">
+          <span>Closed-Loop Self-Healing Flow</span>
+          <span className="text-[#10F4A0]">Auto-Retry on Failure</span>
+        </div>
+        <svg viewBox="0 0 640 128" className="w-full">
+          <defs>
+            <marker id="archArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#38BDF8" />
+            </marker>
+            <marker id="archArrowMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#10F4A0" />
+            </marker>
+            <marker id="archArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#FF4D6D" />
+            </marker>
+          </defs>
+
+          {/* Connecting Arrows */}
+          <line x1="112" y1="44" x2="142" y2="44" stroke="#38BDF8" strokeWidth="1.6" markerEnd="url(#archArrow)" />
+          <line x1="252" y1="44" x2="282" y2="44" stroke="#38BDF8" strokeWidth="1.6" markerEnd="url(#archArrow)" />
+          <line x1="392" y1="44" x2="422" y2="44" stroke="#38BDF8" strokeWidth="1.6" markerEnd="url(#archArrow)" />
+          <line x1="532" y1="44" x2="554" y2="44" stroke="#10F4A0" strokeWidth="1.6" markerEnd="url(#archArrowMint)" />
+
+          {/* Feedback loop: if Verify fails -> retry Brain/Patch */}
+          <path
+            d="M 477 70 L 477 104 L 197 104 L 197 73"
+            fill="none"
+            stroke="#FF4D6D"
+            strokeWidth="1.3"
+            strokeDasharray="5 5"
+            markerEnd="url(#archArrowRed)"
+          />
+          <rect x="275" y="94" width="128" height="18" rx="6" fill="#180A0E" stroke="#FF4D6D" strokeOpacity="0.4" strokeWidth="0.8" />
+          <text x="339" y="106" textAnchor="middle" fill="#FDA4AF" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            If test fails → re-think
+          </text>
+
+          {/* Nodes */}
+          <rect x="10" y="18" width="100" height="52" rx="10" fill="#1A0B10" stroke="#FF4D6D" strokeOpacity="0.6" strokeWidth="1.3" />
+          <text x="60" y="41" textAnchor="middle" fill="#FFF" fontSize="11" fontWeight="700" fontFamily="Space Grotesk, sans-serif">1. Detect</text>
+          <text x="60" y="56" textAnchor="middle" fill="#FDA4AF" fontSize="8.5" fontFamily="JetBrains Mono, monospace">Crash / Tests</text>
+
+          <rect x="145" y="18" width="105" height="52" rx="10" fill="#0B1622" stroke="#38BDF8" strokeOpacity="0.7" strokeWidth="1.3" />
+          <text x="197.5" y="41" textAnchor="middle" fill="#FFF" fontSize="11" fontWeight="700" fontFamily="Space Grotesk, sans-serif">2. Astra Brain</text>
+          <text x="197.5" y="56" textAnchor="middle" fill="#7DD3FC" fontSize="8.5" fontFamily="JetBrains Mono, monospace">1.05M Context</text>
+
+          <rect x="285" y="18" width="105" height="52" rx="10" fill="#181308" stroke="#FBBF24" strokeOpacity="0.65" strokeWidth="1.3" />
+          <text x="337.5" y="41" textAnchor="middle" fill="#FFF" fontSize="11" fontWeight="700" fontFamily="Space Grotesk, sans-serif">3. Patch Diff</text>
+          <text x="337.5" y="56" textAnchor="middle" fill="#FCD34D" fontSize="8.5" fontFamily="JetBrains Mono, monospace">Minimal AST</text>
+
+          <rect x="425" y="18" width="105" height="52" rx="10" fill="#081A13" stroke="#10F4A0" strokeOpacity="0.7" strokeWidth="1.3" />
+          <text x="477.5" y="41" textAnchor="middle" fill="#FFF" fontSize="11" fontWeight="700" fontFamily="Space Grotesk, sans-serif">4. Sandbox</text>
+          <text x="477.5" y="56" textAnchor="middle" fill="#10F4A0" fontSize="8.5" fontFamily="JetBrains Mono, monospace">FAIL → PASS</text>
+
+          <rect x="556" y="18" width="74" height="52" rx="10" fill="#130E1F" stroke="#C084FC" strokeOpacity="0.7" strokeWidth="1.3" />
+          <text x="593" y="41" textAnchor="middle" fill="#FFF" fontSize="11" fontWeight="700" fontFamily="Space Grotesk, sans-serif">5. PR</text>
+          <text x="593" y="56" textAnchor="middle" fill="#D8B4FE" fontSize="8.5" fontFamily="JetBrains Mono, monospace">Mergeable</text>
+        </svg>
+      </div>
+
       <div className="space-y-2.5">
         {steps.map((s) => (
           <div
